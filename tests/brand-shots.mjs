@@ -70,6 +70,7 @@ try {
       const size = width === 390 ? 'phone' : 'fold';
       const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, colorScheme: scheme });
       const page = await ctx.newPage();
+      await page.addInitScript(() => localStorage.setItem('homelab-power-palette', 'classic'));
       if (theme === 'light') await page.addInitScript(() => localStorage.setItem('homelab-power-theme', 'light'));
       await page.goto(`${base}/${file}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.logo svg');

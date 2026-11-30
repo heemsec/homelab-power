@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Defaults, theme, and a backup of everything Homelab Power stores on this device.">
-<meta name="theme-color" content="#0B1628"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homelab Power"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><script src="version.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="settings.js"></script>
+<meta name="theme-color" content="#16171A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homelab Power"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><script src="version.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="settings.js"></script>
 <title>Settings · Homelab Power</title>
 </head>
 <body>
@@ -39,15 +39,18 @@
 </div>
 <p id="rateHint" class="help">Currency changes the symbol, not the exchange rate.</p>
 </section>
-<section class="card" aria-labelledby="paletteTitle"><h2 id="paletteTitle">Color theme</h2>
-<p class="help">Each one has a dark page and a light page. Sky Blue and Cyber-Grid are free. The other two stay picked if Pro is turned off, and the page falls back to Sky Blue until it's on again.</p>
-<div class="swatch-grid" role="radiogroup" aria-label="Color theme">
-<label class="swatch"><input type="radio" name="palette" value="homelab"><span class="swatch-pair" aria-hidden="true"><span class="mini" style="--m-bg:#0B1628;--m-card:#12233A;--m-ink:#FFFFFF;--m-accent:#7EC8F2"></span><span class="mini" style="--m-bg:#F7FBFE;--m-card:#fff;--m-ink:#0B1628;--m-accent:#316AD7"></span></span><span class="swatch-name">Sky Blue</span><span class="swatch-note">Free. Blue and white, for every day.</span></label>
-<label class="swatch"><input type="radio" name="palette" value="cyber"><span class="swatch-pair" aria-hidden="true"><span class="mini" style="--m-bg:#0B0F19;--m-card:#1F2937;--m-ink:#E5E7EB;--m-accent:#34D399"></span><span class="mini" style="--m-bg:#F3F6FB;--m-card:#fff;--m-ink:#111827;--m-accent:#047857"></span></span><span class="swatch-name">Cyber-Grid</span><span class="swatch-note">Free. Night screen with a green spark.</span></label>
-<label class="swatch"><input type="radio" name="palette" value="nordic" data-pro="true"><span class="swatch-pair" aria-hidden="true"><span class="mini" style="--m-bg:#0F172A;--m-card:#1E293B;--m-ink:#E2E8F0;--m-accent:#22D3EE"></span><span class="mini" style="--m-bg:#F8FAFC;--m-card:#fff;--m-ink:#0F172A;--m-accent:#0E7490"></span></span><span class="swatch-name">Nordic Server <span class="swatch-lock">Locked</span></span><span class="swatch-note">Pro. Slate and a cold cyan.</span></label>
-<label class="swatch"><input type="radio" name="palette" value="amber" data-pro="true"><span class="swatch-pair" aria-hidden="true"><span class="mini" style="--m-bg:#121212;--m-card:#282828;--m-ink:#F5F5F5;--m-accent:#F59E0B"></span><span class="mini" style="--m-bg:#FAFAF9;--m-card:#fff;--m-ink:#1C1917;--m-accent:#D97706"></span></span><span class="swatch-name">Amber Terminal <span class="swatch-lock">Locked</span></span><span class="swatch-note">Pro. Warm screen, orange actions.</span></label>
+<section class="card" aria-labelledby="paletteTitle"><h2 id="paletteTitle">Appearance</h2>
+<p class="help">Graphite, Night Rack, and Classic are free. The other four need Pro, and the one you pick is remembered if Pro is off.</p>
+<div class="palette-picker" role="radiogroup" aria-label="Color theme">
+<label class="palette-option"><input type="radio" name="palette" value="graphite" checked><span class="palette-swatch" data-swatch="graphite" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">Graphite <small>Default. Neutral grey with a sky accent</small></span><span class="swatch-lock">Locked</span></label>
+<label class="palette-option"><input type="radio" name="palette" value="rack-green" data-pro="true"><span class="palette-swatch" data-swatch="rack-green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">Rack Green <small>Deep green, like rack status lights</small></span><span class="swatch-lock">Locked</span></label>
+<label class="palette-option"><input type="radio" name="palette" value="amber-console" data-pro="true"><span class="palette-swatch" data-swatch="amber-console" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">Amber Console <small>Warm amber on charcoal</small></span><span class="swatch-lock">Locked</span></label>
+<label class="palette-option"><input type="radio" name="palette" value="gnome" data-pro="true"><span class="palette-swatch" data-swatch="gnome" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">GNOME <small>Adwaita greys with GNOME blue</small></span><span class="swatch-lock">Locked</span></label>
+<label class="palette-option"><input type="radio" name="palette" value="kde" data-pro="true"><span class="palette-swatch" data-swatch="kde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">KDE <small>Breeze greys with Plasma blue</small></span><span class="swatch-lock">Locked</span></label>
+<label class="palette-option"><input type="radio" name="palette" value="night-rack"><span class="palette-swatch" data-swatch="night-rack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">Night Rack <small>Navy and cyan, refreshed</small></span><span class="swatch-lock">Locked</span></label>
+<label class="palette-option"><input type="radio" name="palette" value="classic"><span class="palette-swatch" data-swatch="classic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">Classic <small>The original Homelab Power colors</small></span><span class="swatch-lock">Locked</span></label>
 </div>
-<p id="paletteUpsell" class="upsell" hidden>Nordic Server and Amber Terminal are Pro themes. Preview Pro on the planner or the calculator, or unlock them in the Android app, and the one you already picked comes back. Until then the page stays on Sky Blue, and the pick is not forgotten.</p>
+<p id="paletteUpsell" class="upsell" hidden>Rack Green, Amber Console, GNOME, and KDE are Pro themes. Preview Pro on the planner or the calculator, or unlock them in the Android app, and the one you already picked comes back. Until then the page stays on Graphite, and the pick is not forgotten.</p>
 </section>
 </div>
 <div data-panel="pro" hidden>

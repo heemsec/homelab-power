@@ -27,29 +27,29 @@ try {
     palette: document.documentElement.dataset.palette,
     choice: document.documentElement.dataset.paletteChoice
   }));
-  check(early.palette === 'cyber' && early.choice === 'cyber', `cyber is on before the settings script settles (${early.palette})`);
-  check(await page.locator('.swatch').count() === 4, 'four theme swatches');
-  check(await page.locator('.swatch.is-locked').count() === 2, 'two themes are locked without Pro');
-  await page.evaluate(() => document.querySelector('input[name="palette"][value="nordic"]').click());
+  check(early.palette === 'graphite' && early.choice === 'rack-green', `saved Cyber-Grid shows Graphite and remembers Rack Green (${early.palette} / ${early.choice})`);
+  check(await page.locator('.palette-option').count() === 7, 'seven theme options');
+  check(await page.locator('.palette-option.is-locked').count() === 4, 'four themes are locked without Pro');
+  await page.evaluate(() => document.querySelector('input[name="palette"][value="kde"]').click());
   await page.waitForTimeout(100);
   const blocked = await page.evaluate(() => ({
     palette: document.documentElement.dataset.palette,
     upsell: !document.getElementById('paletteUpsell').hidden
   }));
-  check(blocked.palette === 'cyber' && blocked.upsell, 'a locked theme shows the upsell and does not take over');
+  check(blocked.palette === 'graphite' && blocked.upsell, 'a locked theme shows the upsell and does not take over');
 
   await page.evaluate(() => localStorage.setItem('homelab-power-preview-pro', 'true'));
   await page.reload({ waitUntil: 'domcontentloaded' });
-  check(await page.locator('.swatch.is-locked').count() === 0, 'Pro removes the locks');
-  await page.locator('input[name="palette"][value="nordic"]').check();
+  check(await page.locator('.palette-option.is-locked').count() === 0, 'Pro removes the locks');
+  await page.locator('input[name="palette"][value="kde"]').check();
   await page.locator('input[name="theme"][value="light"]').check();
   await page.waitForTimeout(500);
-  const nordic = await page.evaluate(() => ({
+  const kde = await page.evaluate(() => ({
     palette: document.documentElement.dataset.palette,
     theme: document.documentElement.dataset.theme,
     bg: getComputedStyle(document.body).backgroundColor
   }));
-  check(nordic.palette === 'nordic' && nordic.theme === 'light', `nordic light applies (${nordic.palette} ${nordic.theme} ${nordic.bg})`);
+  check(kde.palette === 'kde' && kde.theme === 'light', `KDE light applies (${kde.palette} ${kde.theme} ${kde.bg})`);
 
   await page.evaluate(() => localStorage.removeItem('homelab-power-preview-pro'));
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -57,7 +57,7 @@ try {
     palette: document.documentElement.dataset.palette,
     choice: document.documentElement.dataset.paletteChoice
   }));
-  check(fallen.palette === 'homelab' && fallen.choice === 'nordic', `Pro loss falls back without forgetting (${fallen.palette} / ${fallen.choice})`);
+  check(fallen.palette === 'graphite' && fallen.choice === 'kde', `Pro loss falls back to Graphite without forgetting (${fallen.palette} / ${fallen.choice})`);
 
   await page.evaluate(() => localStorage.setItem('homelab-power-preview-pro', 'true'));
   await page.reload({ waitUntil: 'domcontentloaded' });
@@ -67,7 +67,7 @@ try {
   const path = await download.path();
   const backup = JSON.parse(await (await import('node:fs')).promises.readFile(path, 'utf8'));
   const settings = JSON.parse(backup['homelab-power-settings-v1']);
-  check(settings.palette === 'nordic' && backup['homelab-power-palette'] === 'nordic', 'backup keeps the theme choice');
+  check(settings.palette === 'kde' && backup['homelab-power-palette'] === 'kde', 'backup keeps the theme choice');
   await page.close();
 } catch (error) {
   console.error(error);

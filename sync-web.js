@@ -6,7 +6,7 @@ const dest = path.join(root, 'www');
 fs.mkdirSync(dest, {recursive: true});
 const files = [
   'index.html', 'privacy.html', 'planner.html', 'settings.html',
-  'styles.css', 'ui.css', 'math.js', 'share.js', 'regions.js', 'csv.js',
+  'styles.css', 'ui.css', 'makeover.css', 'math.js', 'share.js', 'regions.js', 'csv.js',
   'theme.js', 'version.js', 'app.js', 'entitlement.js', 'pro-core.js', 'pro.js',
   'planner.js', 'settings.js', 'subtabs.js', 'billing-ui.js', 'pwa.js', 'sw.js', 'manifest.webmanifest'
 ];
