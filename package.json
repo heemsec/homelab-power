@@ -1,6 +1,6 @@
 {
   "name": "workspace",
-  "version": "0.0.0",
+  "version": "1.6.0",
   "private": true,
   "description": "A calculator for what a homelab costs to leave running. Add the gear, type a rate or start from a published average, and you get energy and cost for a day, a month, and a year. Ways to save, at the bottom of Costs, covers downtime, stuffing several machines onto one host, and how long an upgrade takes to pay for itself.",
   "main": "app.js",
