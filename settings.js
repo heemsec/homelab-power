@@ -6,6 +6,33 @@ const SAVE_PAUSE = 400;
 const $ = id => document.getElementById(id);
 const PALETTE = 'homelab-power-palette';
 const KNOWN = [KEY, 'homelab-power-v1', 'homelab-power-builds-v1', 'homelab-power-custom-parts-v1', 'homelab-power-corrections-v1', 'homelab-power-profiles-v1', THEME, PALETTE, 'homelab-power-preview-pro', 'homelab-power-pro'];
+
+
+function rateSummary(s) {
+  const locale = s.numberFormat === 'us' ? 'en-US' : s.numberFormat === 'eu' ? 'de-DE' : undefined;
+  try {
+    const money = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: s.currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 4
+    }).format(Number(s.rate));
+    return money + ' / kWh';
+  } catch {
+    return s.rate + ' ' + s.currency + ' / kWh';
+  }
+}
+function defaultPalette() {
+  return (window.HomelabTheme && window.HomelabTheme.defaultPalette) || 'graphite';
+}
+function migratePalette(id) {
+  if (window.HomelabTheme && window.HomelabTheme.migrate) return window.HomelabTheme.migrate(id);
+  return defaultPalette();
+}
+function isFreeTheme(id) {
+  const free = (window.HomelabTheme && window.HomelabTheme.freeThemes) || ['graphite', 'night-rack', 'classic'];
+  return free.includes(id);
+}
 let saveTimer = 0;
 let ready = false;
 function num(v, lo, hi, fallback) {
@@ -13,18 +40,22 @@ function num(v, lo, hi, fallback) {
   return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fallback;
 }
 function defaults() {
-  return {version: 1, currency: 'USD', rate: 0.2, numberFormat: 'auto', theme: 'system', palette: 'homelab', voltageMode: '120', voltage: 120};
+  return {version: 1, currency: 'USD', rate: 0.2, numberFormat: 'auto', theme: 'system', palette: 'graphite', voltageMode: '120', voltage: 120};
 }
 function read() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.version === 1) return Object.assign(defaults(), s);
+    if (s && s.version === 1) {
+      const out = Object.assign(defaults(), s);
+      out.palette = migratePalette(out.palette);
+      return out;
+    }
   } catch {}
   const theme = localStorage.getItem(THEME);
   const base = defaults();
   if (theme === 'light' || theme === 'dark') base.theme = theme;
   const palette = localStorage.getItem(PALETTE);
-  if (['homelab', 'cyber', 'nordic', 'amber'].includes(palette)) base.palette = palette;
+  if (palette) base.palette = migratePalette(palette);
   return base;
 }
 function paint(s) {
@@ -37,12 +68,12 @@ function paint(s) {
   const theme = s.theme || 'system';
   const radio = document.querySelector(`input[name="theme"][value="${theme}"]`) || document.querySelector('input[name="theme"][value="system"]');
   if (radio) radio.checked = true;
-  const palette = ['homelab', 'cyber', 'nordic', 'amber'].includes(s.palette) ? s.palette : 'homelab';
-  const swatch = document.querySelector(`input[name="palette"][value="${palette}"]`) || document.querySelector('input[name="palette"][value="homelab"]');
+  const palette = migratePalette(s.palette);
+  const swatch = document.querySelector(`input[name="palette"][value="${palette}"]`) || document.querySelector(`input[name="palette"][value="${defaultPalette()}"]`);
   if (swatch) swatch.checked = true;
   paintLocks();
   if (window.HomelabSubtabs) {
-    window.HomelabSubtabs.setSummary('general', `${s.rate} ${s.currency}`);
+    window.HomelabSubtabs.setSummary('general', rateSummary(s));
     window.HomelabSubtabs.setSummary('pro', 'Backup');
   }
 }
@@ -54,7 +85,7 @@ function collect() {
     rate: num($('rate').value, 0, 1000, 0.2),
     numberFormat: $('numberFormat').value,
     theme: (document.querySelector('input[name="theme"]:checked') || {}).value || 'system',
-    palette: (document.querySelector('input[name="palette"]:checked') || {}).value || 'homelab',
+    palette: migratePalette((document.querySelector('input[name="palette"]:checked') || {}).value || defaultPalette()),
     voltageMode,
     voltage: voltageMode === '120' ? 120 : voltageMode === '230' ? 230 : num($('voltage').value, 50, 480, 120)
   };
@@ -68,7 +99,7 @@ function hasPro() {
 function paintLocks() {
   const pro = hasPro();
   for (const input of document.querySelectorAll('input[name="palette"][data-pro]')) {
-    const card = input.closest('.swatch');
+    const card = input.closest('.palette-option') || input.closest('.swatch');
     if (card) card.classList.toggle('is-locked', !pro);
   }
   for (const id of ['backup', 'restoreBtn']) {
@@ -79,7 +110,7 @@ function paintLocks() {
     if (badge) badge.hidden = pro;
   }
   const choice = (document.querySelector('input[name="palette"]:checked') || {}).value;
-  const held = (choice === 'nordic' || choice === 'amber') && !pro;
+  const held = choice && !isFreeTheme(choice) && !pro;
   $('paletteUpsell').hidden = !held;
   const go = $('proPromptGo');
   if (go) go.textContent = storeMode() ? 'Get Pro' : 'Turn on Preview Pro';
@@ -128,7 +159,7 @@ function applyTheme(theme) {
   }
 }
 function applyPalette(palette) {
-  const choice = ['homelab', 'cyber', 'nordic', 'amber'].includes(palette) ? palette : 'homelab';
+  const choice = migratePalette(palette);
   try { localStorage.setItem(PALETTE, choice); } catch {}
   if (window.HomelabTheme) window.HomelabTheme.setPalette(choice);
   paintLocks();
@@ -207,7 +238,7 @@ function clearAll() {
   paint(defaults());
   ready = true;
   applyTheme('system');
-  applyPalette('homelab');
+  applyPalette(defaultPalette());
   $('backupStatus').textContent = 'Cleared. A new visit starts from the demo again.';
 }
 
@@ -219,8 +250,8 @@ $('voltageMode').addEventListener('change', () => { $('voltageField').hidden = $
 for (const radio of document.querySelectorAll('input[name="theme"]')) radio.addEventListener('change', () => { applyTheme(radio.value); schedule(); });
 for (const radio of document.querySelectorAll('input[name="palette"]')) radio.addEventListener('change', () => {
   if (radio.dataset.pro === 'true' && !hasPro()) {
-    const kept = window.HomelabTheme ? window.HomelabTheme.choice() : 'homelab';
-    const back = document.querySelector(`input[name="palette"][value="${kept}"]`) || document.querySelector('input[name="palette"][value="homelab"]');
+    const kept = window.HomelabTheme ? window.HomelabTheme.choice() : defaultPalette();
+    const back = document.querySelector(`input[name="palette"][value="${kept}"]`) || document.querySelector(`input[name="palette"][value="${defaultPalette()}"]`);
     if (back) back.checked = true;
     $('paletteUpsell').hidden = false;
     return;

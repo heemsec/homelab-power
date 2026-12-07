@@ -40,7 +40,7 @@ try {
   await page.waitForFunction(() => (document.getElementById('toast')?.textContent || '').includes('encrypted'));
   check(/Open it in Homelab Notebook/.test(await page.locator('#toast').innerText()), 'an encrypted link stays in Notebook');
   await page.goto(`${base}/settings.html`, { waitUntil: 'domcontentloaded' });
-  check((await page.locator('#aboutVersion').innerText()) === '1.4.0', 'About reads 1.4.0');
+  check((await page.locator('#aboutVersion').innerText()) === '1.5.0', 'About reads 1.5.0');
 } finally {
   await browser.close();
   server.kill();

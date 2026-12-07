@@ -1,5 +1,9 @@
 # Homelab Power
 
+## What's new in 1.5.0
+
+The look of the app is closer to Homelab Notebook. Graphite is the default theme, Night Rack and Classic stay free, and four more themes are part of Pro. If you already had an older theme picked, it keeps the same look under the new names.
+
 ## What's new in 1.4.0
 
 A lab from Homelab Notebook still opens if the link is the older kind, and the newer kind opens too. Send to Notebook keeps using the older link until that changes. If machines you already sent have changed, the calculator asks whether to update Notebook. A battery on the calculator shows a rough runtime. A machine that idles high for its kind, or one that's barely on, gets a short note. An encrypted Notebook file stays in Notebook.

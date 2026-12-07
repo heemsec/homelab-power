@@ -121,7 +121,7 @@ try {
   await shot(setPhone, 'settings_themes_phone');
   await shot(setDesk, 'settings_themes_desktop');
 
-  for (const palette of ['homelab', 'cyber', 'nordic', 'amber']) {
+  for (const palette of ['graphite', 'rack-green', 'amber-console', 'gnome', 'kde', 'night-rack', 'classic']) {
     const themedPhone = await phoneContext.newPage();
     const themedDesk = await deskContext.newPage();
     for (const page of [themedPhone, themedDesk]) {
