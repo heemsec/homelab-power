@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#16171A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homelab Power"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://heemsec.github.io/homelab-power/privacy.html"><meta property="og:title" content="Privacy policy for Homelab Power"><meta property="og:description" content="No account and no server. The lab stays in your browser, except when you copy a share link."><meta property="og:image" content="https://heemsec.github.io/homelab-power/icons/social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Homelab Power, a calculator for what a home lab costs to leave on.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy policy for Homelab Power"><meta name="twitter:description" content="No account and no server. The lab stays in your browser, except when you copy a share link."><meta name="twitter:image" content="https://heemsec.github.io/homelab-power/icons/social-preview.png">
-<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><script src="version.js"></script><script defer src="pwa.js"></script>
+<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script defer src="pwa.js"></script>
 <title>Privacy policy for Homelab Power</title>
 </head>
 <body>
@@ -16,24 +16,46 @@
 <nav class="sitenav" aria-label="Sections"><a href="index.html">Calculator</a><a href="planner.html">Planner</a><a href="settings.html">Settings</a></nav>
 <main id="content" class="legal">
 <p class="eyebrow">PRIVACY</p>
+<header class="story-hero"><div class="story-hero-copy">
 <h1>Privacy policy</h1>
+<p class="story-sub">Your lab stays on this device.</p>
+</div><div class="story-art story-art-tab" aria-hidden="true"><svg viewBox="70 40 340 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg" data-hero="shield">
+<defs>
+  <radialGradient id="heroGlow-shield" cx="50%" cy="46%" r="52%">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="heroFace-shield" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="var(--card)"/>
+    <stop offset="100%" stop-color="var(--bg)" stop-opacity="0.95"/>
+  </linearGradient>
+  <linearGradient id="heroSide-shield" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="var(--card)" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="var(--bg)"/>
+  </linearGradient>
+  <linearGradient id="heroTop-shield" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="var(--card)" stop-opacity="0.96"/>
+  </linearGradient>
+</defs>
+<ellipse cx="240" cy="188" rx="160" ry="128" fill="url(#heroGlow-shield)"/>
+<polygon points="282.0,123.8 270.48,117.08 270.48,172.28 228.48,234.08 240.0,240.8 282.0,179.0" fill="var(--bg)" stroke="var(--line)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="198.0,159.08 282.0,123.8 282.0,179.0 240.0,240.8 198.0,214.28" fill="var(--card)" stroke="var(--line)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="198.0,159.08 282.0,123.8 270.48,117.08 186.48,152.36" fill="var(--accent)" opacity="0.28" stroke="var(--line)" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M240.0,161.68L229.0,193.9L237.0,190.54L232.0,222.08L253.0,185.66L244.0,189.44Z" fill="var(--accent)"/></svg></div></header>
 <p class="lede">Effective November 8, 2026. This covers the website and the optional Android app.</p>
-<h2>No account, and no server</h2>
-<p>There's no sign-in. No analytics either. Homelab Power doesn't keep a backend for your numbers. The calculator is a page in your browser, and it doesn't upload the lab.</p>
-<h2>What stays on this device</h2>
-<p>Devices, rates, schedules, circuit settings, the theme, and any saved labs sit in local storage on this device. The Pro preview flag does too, if you turn that on. Clear the site data and they're gone.</p>
-<p>Install the app and a service worker keeps a copy of the pages so it can open offline. That's the app itself, not your lab being sent anywhere.</p>
-<h2>Share links aren't private</h2>
-<p>Copy share link puts the lab in the URL hash. Names, watts, rates, schedules, and circuit settings are all in there. Anyone with the link can read them. Send to Notebook does the same kind of thing: it opens Homelab Notebook with the lab in the address bar. That page can read the names and watts. It does not upload them here.</p>
-<p>The hash isn't sent to this site as its own upload. Other sites don't get it when you click away, either. It does stay in the address bar and in this browser's history. Only share a link if you're fine with what's in it.</p>
-<h2>CSV files stay local</h2>
-<p>Download CSV writes a file on your device. Nothing is uploaded. If you import a CSV later, that happens in the browser too. A JSON backup file is the same idea, and bringing that file back is part of Pro. The copy already saved in this browser stays either way.</p>
-<h2>Those rate links leave this page</h2>
-<p>Country averages point at public pages from the U.S. Energy Information Administration and Eurostat. Their policies are theirs. The lab in your address bar isn't sent along, because a URL hash isn't part of the request.</p>
-<h2>Android, Pro, and tips</h2>
-<p>The Android app can offer an optional one-time Pro unlock, and three optional tips, through Google Play Billing. A tip doesn't unlock Pro or anything else, and you can send one more than once. Google handles the payment. The app never sees your card number or the rest of the card details. Purchases sit on your Google account, under Google's privacy policy. You don't need to buy anything to use the calculator, the planner, or Settings.</p>
-<h2>Questions</h2>
-<p>If something here is unclear, open an issue on <a href="https://github.com/heemsec/homelab-power/issues">the GitHub issues page for this repo</a>.</p>
+<div class="legal-points">
+<article class="story-point"><span class="story-ico" data-ico="shield" aria-hidden="true"></span><div><h2>No account, and no server</h2><p>There's no sign-in. No analytics either. Homelab Power doesn't keep a backend for your numbers. The calculator is a page in your browser, and it doesn't upload the lab.</p></div></article>
+<article class="story-point"><span class="story-ico" data-ico="device" aria-hidden="true"></span><div><h2>What stays on this device</h2><p>Devices, rates, schedules, circuit settings, the theme, and any saved labs sit in local storage on this device. The Pro preview flag does too, if you turn that on. Clear the site data and they're gone.</p>
+<p>Install the app and a service worker keeps a copy of the pages so it can open offline. That's the app itself, not your lab being sent anywhere.</p></div></article>
+<article class="story-point"><span class="story-ico" data-ico="link" aria-hidden="true"></span><div><h2>Share links aren't private</h2><p>Copy share link puts the lab in the URL hash. Names, watts, rates, schedules, and circuit settings are all in there. Anyone with the link can read them. Send to Notebook does the same kind of thing: it opens Homelab Notebook with the lab in the address bar. That page can read the names and watts. It does not upload them here.</p>
+<p>The hash isn't sent to this site as its own upload. Other sites don't get it when you click away, either. It does stay in the address bar and in this browser's history. Only share a link if you're fine with what's in it.</p></div></article>
+<article class="story-point"><span class="story-ico" data-ico="table" aria-hidden="true"></span><div><h2>CSV files stay local</h2><p>Download CSV writes a file on your device. Nothing is uploaded. If you import a CSV later, that happens in the browser too. A JSON backup file is the same idea, and bringing that file back is part of Pro. The copy already saved in this browser stays either way.</p></div></article>
+<article class="story-point"><span class="story-ico" data-ico="plug" aria-hidden="true"></span><div><h2>Those rate links leave this page</h2><p>Country averages point at public pages from the U.S. Energy Information Administration and Eurostat. Their policies are theirs. The lab in your address bar isn't sent along, because a URL hash isn't part of the request.</p></div></article>
+<article class="story-point"><span class="story-ico" data-ico="bolt" aria-hidden="true"></span><div><h2>Android, Pro, and tips</h2><p>The Android app can offer an optional one-time Pro unlock, and three optional tips, through Google Play Billing. A tip doesn't unlock Pro or anything else, and you can send one more than once. Google handles the payment. The app never sees your card number or the rest of the card details. Purchases sit on your Google account, under Google's privacy policy. You don't need to buy anything to use the calculator, the planner, or Settings.</p></div></article>
+<article class="story-point"><span class="story-ico" data-ico="ask" aria-hidden="true"></span><div><h2>Questions</h2><p>If something here is unclear, open an issue on <a href="https://github.com/heemsec/homelab-power/issues">the GitHub issues page for this repo</a>.</p></div></article>
+</div>
 <p><a href="index.html">Back to the calculator</a></p>
 </main>
 </body>

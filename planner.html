@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Plan a homelab rack, see idle and typical watts, then send the build to the cost calculator.">
 <meta name="theme-color" content="#16171A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homelab Power"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><script src="version.js"></script><script src="math.js"></script><script src="share.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="planner.js"></script>
+<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script src="math.js"></script><script src="share.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="planner.js"></script>
 <title>Build planner · Homelab Power</title>
 </head>
 <body>
@@ -20,11 +20,80 @@
 </nav>
 <div class="build-head"><h1 id="buildHeading">This build</h1><p id="buildMeta" class="help"></p></div>
 <div data-panel="rack">
-<div class="page-intro">
-<p class="eyebrow">BUILD PLANNER</p>
-<h2>Sketch the rack. Then look at the watts.</h2>
+<header class="story-hero"><div class="story-hero-copy"><p class="story-title">The rack</p><h2 class="story-sub">Sketch the rack. Then look at the watts.</h2></div><div class="story-art story-art-tab" aria-hidden="true"><svg viewBox="70 30 340 310" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg" data-hero="rack">
+<defs>
+  <radialGradient id="heroGlow-rack" cx="50%" cy="46%" r="52%">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="heroFace-rack" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="var(--card)"/>
+    <stop offset="100%" stop-color="var(--bg)" stop-opacity="0.95"/>
+  </linearGradient>
+  <linearGradient id="heroSide-rack" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="var(--card)" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="var(--bg)"/>
+  </linearGradient>
+  <linearGradient id="heroTop-rack" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="var(--card)" stop-opacity="0.96"/>
+  </linearGradient>
+</defs>
+<ellipse cx="240" cy="188" rx="196" ry="148" fill="url(#heroGlow-rack)"/>
+<ellipse cx="232.8" cy="263.8" rx="96" ry="23" fill="var(--line)" opacity="0.28"/>
+<g class="hero-traces" fill="none" stroke="var(--accent)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"><path d="M 1.2,339.4 L 71.2,310.0 L 92.8,322.6 L 162.8,293.2" />
+<path d="M -34.8,318.4 L 75.2,272.2 L 118.4,297.4" />
+<path d="M 425.6,175.6 L 365.6,200.8 L 383.6,211.3 L 313.6,240.7" />
+<path d="M 392.4,146.2 L 272.4,196.6 L 315.6,221.8" />
+<path d="M 106.4,230.2 L 149.6,255.4 L 189.6,238.6 L 207.6,249.1" />
+<path d="M 189.2,188.2 L 250.4,223.9" />
+<path d="M 74.4,352.0 L 164.4,314.2 L 155.76,309.16" />
+<path d="M 441.6,205.0 L 361.6,238.6 L 345.76,229.36" /></g><g class="hero-pads" fill="var(--accent)" opacity="0.7"><circle cx="1.2" cy="339.4" r="2.15" /><circle cx="71.2" cy="310.0" r="2.15" /><circle cx="92.8" cy="322.6" r="2.15" /><circle cx="162.8" cy="293.2" r="2.15" /><circle cx="-34.8" cy="318.4" r="2.15" /><circle cx="75.2" cy="272.2" r="2.15" /><circle cx="118.4" cy="297.4" r="2.15" /><circle cx="425.6" cy="175.6" r="2.15" /><circle cx="365.6" cy="200.8" r="2.15" /><circle cx="383.6" cy="211.3" r="2.15" /><circle cx="313.6" cy="240.7" r="2.15" /><circle cx="392.4" cy="146.2" r="2.15" /><circle cx="272.4" cy="196.6" r="2.15" /><circle cx="315.6" cy="221.8" r="2.15" /><circle cx="106.4" cy="230.2" r="2.15" /><circle cx="149.6" cy="255.4" r="2.15" /><circle cx="189.6" cy="238.6" r="2.15" /><circle cx="207.6" cy="249.1" r="2.15" /><circle cx="189.2" cy="188.2" r="2.15" /><circle cx="250.4" cy="223.9" r="2.15" /><circle cx="74.4" cy="352.0" r="2.15" /><circle cx="164.4" cy="314.2" r="2.15" /><circle cx="441.6" cy="205.0" r="2.15" /><circle cx="361.6" cy="238.6" r="2.15" /></g>
+<polygon points="300.96,117.4 263.52,95.56 263.52,233.56 300.96,255.4" fill="url(#heroSide-full)" opacity="0.9" stroke="var(--line)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="204.96,157.72 300.96,117.4 300.96,255.4 204.96,295.72" fill="url(#heroFace-full)" opacity="1" stroke="var(--line)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="204.96,157.72 300.96,117.4 263.52,95.56 167.52,135.88" fill="url(#heroTop-full)" opacity="1" stroke="var(--line)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="208.96,163.4 215.96,160.46 215.96,283.74 208.96,286.68" fill="var(--bg)" stroke="var(--line)" stroke-width="0.6"/>
+<polygon points="289.96,129.38 296.96,126.44 296.96,249.72 289.96,252.66" fill="var(--bg)" stroke="var(--line)" stroke-width="0.6"/>
+<g class="rack-holes"><circle cx="212.6" cy="277.93" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="243.91" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="266.71" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="232.69" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="255.49" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="221.47" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="244.26" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="210.24" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="233.04" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="199.02" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="221.81" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="187.79" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="210.59" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="176.57" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="199.37" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="165.35" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="188.14" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="154.12" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="176.92" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="142.9" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="212.6" cy="165.69" r="1.2" fill="var(--line)" opacity="0.75"/><circle cx="293.6" cy="131.67" r="1.2" fill="var(--line)" opacity="0.75"/></g>
+<polygon points="214.96,166.4 290.96,134.48 290.96,151.04 214.96,182.96" fill="var(--card)" stroke="var(--line)" stroke-width="0.7"/>
+<circle cx="222.25" cy="171.91" r="1.8" fill="var(--accent)"/>
+<line x1="230.96" y1="172.56" x2="282.96" y2="150.72" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="170.72" x2="282.96" y2="148.88" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="168.88" x2="282.96" y2="147.04" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="167.04" x2="282.96" y2="145.2" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="165.2" x2="282.96" y2="143.36" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<polygon points="214.96,186.64 290.96,154.72 290.96,171.28 214.96,203.2" fill="var(--bg)" stroke="var(--line)" stroke-width="0.7"/>
+<circle cx="222.25" cy="192.15" r="1.8" fill="var(--accent)"/>
+<line x1="230.96" y1="192.8" x2="282.96" y2="170.96" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="190.96" x2="282.96" y2="169.12" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="189.12" x2="282.96" y2="167.28" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="187.28" x2="282.96" y2="165.44" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="185.44" x2="282.96" y2="163.6" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<polygon points="214.96,206.88 290.96,174.96 290.96,197.04 214.96,228.96" fill="var(--card)" stroke="var(--line)" stroke-width="0.7"/>
+<circle cx="222.25" cy="215.15" r="1.8" fill="var(--accent)"/>
+<line x1="230.96" y1="218.56" x2="282.96" y2="196.72" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="215.62" x2="282.96" y2="193.78" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="212.67" x2="282.96" y2="190.83" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="209.73" x2="282.96" y2="187.89" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="206.78" x2="282.96" y2="184.94" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<polygon points="214.96,232.64 290.96,200.72 290.96,220.96 214.96,252.88" fill="var(--bg)" stroke="var(--line)" stroke-width="0.7"/>
+<circle cx="222.25" cy="239.99" r="1.8" fill="var(--accent)"/>
+<line x1="230.96" y1="242.48" x2="282.96" y2="220.64" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="239.9" x2="282.96" y2="218.06" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="237.33" x2="282.96" y2="215.49" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="234.75" x2="282.96" y2="212.91" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="232.18" x2="282.96" y2="210.34" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<polygon points="214.96,256.56 290.96,224.64 290.96,244.88 214.96,276.8" fill="var(--card)" stroke="var(--line)" stroke-width="0.7"/>
+<circle cx="222.25" cy="263.91" r="1.8" fill="var(--accent)"/>
+<line x1="230.96" y1="266.4" x2="282.96" y2="244.56" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="263.82" x2="282.96" y2="241.98" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="261.25" x2="282.96" y2="239.41" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="258.67" x2="282.96" y2="236.83" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<line x1="230.96" y1="256.1" x2="282.96" y2="234.26" stroke="var(--line)" stroke-width="0.6" opacity="0.85"/>
+<path d="M253.54,187.06L246.18,204.54L251.24,202.42L248.02,219.85L260.9,200.05L255.84,202.18Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="0.3" stroke-linejoin="round"/></svg></div></header>
+
 <p class="help" id="poeNote">These are typical numbers, and your own wall meter beats them. A PoE switch's max is what the switch itself draws, not the power it hands to cameras and access points. Those devices are listed on their own, so don't count that load twice.</p>
-</div>
 <section class="card" aria-labelledby="rackTitle"><div class="section-heading"><div><p class="step">THE RACK</p><h2 id="rackTitle">How big is it?</h2></div></div>
 <div class="settings-grid">
 <div class="choice-stack" role="radiogroup" aria-label="Rack width"><span>Width</span><label class="toggle"><input type="radio" name="rackWidth" id="rackWidth10" value="10" checked> 10 inch</label><label class="toggle"><input type="radio" name="rackWidth" id="rackWidth19" value="19"> 19 inch</label></div>
@@ -48,6 +117,46 @@
 </div>
 </div>
 <div data-panel="parts" hidden>
+<header class="story-hero"><div class="story-hero-copy"><p class="story-title">The parts</p><p class="story-sub">What goes in this build, and what you still have on the shelf.</p></div><div class="story-art story-art-tab" aria-hidden="true"><svg viewBox="0 20 400 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg" data-hero="parts">
+<defs>
+  <radialGradient id="heroGlow-parts" cx="50%" cy="46%" r="52%">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="heroFace-parts" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="var(--card)"/>
+    <stop offset="100%" stop-color="var(--bg)" stop-opacity="0.95"/>
+  </linearGradient>
+  <linearGradient id="heroSide-parts" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="var(--card)" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="var(--bg)"/>
+  </linearGradient>
+  <linearGradient id="heroTop-parts" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="var(--card)" stop-opacity="0.96"/>
+  </linearGradient>
+</defs>
+<ellipse cx="240" cy="188" rx="196" ry="148" fill="url(#heroGlow-parts)"/>
+<polygon points="128.24,191.4 122.48,188.04 122.48,226.68 128.24,230.04" fill="var(--bg)" opacity="0.9" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="66.24,217.44 128.24,191.4 128.24,230.04 66.24,256.08" fill="var(--card)" opacity="1" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="66.24,217.44 128.24,191.4 122.48,188.04 60.48,214.08" fill="var(--accent)" opacity="0.18" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="70.24,219.26 122.24,197.42 122.24,200.36 70.24,222.2" fill="var(--accent)" opacity="0.9"/>
+<polygon points="71.24,245.7 113.74,227.85 113.74,231.53 71.24,249.38" fill="var(--accent)" opacity="0.9"/>
+<polygon points="71.24,239.26 101.24,226.66 101.24,230.34 71.24,242.94" fill="var(--accent)" opacity="0.55"/>
+<polygon points="71.24,232.82 91.24,224.42 91.24,228.1 71.24,236.5" fill="var(--accent)" opacity="0.35"/>
+<polygon points="397.92,115.44 392.16,112.08 392.16,145.2 397.92,148.56" fill="var(--bg)" opacity="0.9" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="343.92,138.12 397.92,115.44 397.92,148.56 343.92,171.24" fill="var(--card)" opacity="1" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="343.92,138.12 397.92,115.44 392.16,112.08 338.16,134.76" fill="var(--accent)" opacity="0.18" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="347.92,139.94 391.92,121.46 391.92,124.4 347.92,142.88" fill="var(--accent)" opacity="0.9"/>
+<polygon points="348.92,160.86 378.32,148.51 378.32,152.19 348.92,164.54" fill="var(--accent)" opacity="0.85"/>
+<polygon points="348.92,154.42 369.92,145.6 369.92,149.28 348.92,158.1" fill="var(--accent)" opacity="0.5"/>
+<ellipse cx="393.6" cy="104.84" rx="17" ry="11.5" fill="var(--card)" stroke="var(--line)" stroke-width="0.85"/>
+<ellipse cx="427.6" cy="105.84" rx="15" ry="10.5" fill="var(--card)" stroke="var(--line)" stroke-width="0.85"/>
+<ellipse cx="411.6" cy="92.84" rx="19" ry="14" fill="var(--card)" stroke="var(--line)" stroke-width="0.85"/>
+<ellipse cx="411.6" cy="110.84" rx="26" ry="6.5" fill="var(--bg)" opacity="0.35"/>
+<path d="M411.6,91.84 L406.6,100.84 L410.1,100.84 L408.1,109.84 L416.6,100.84 L412.8,100.84 Z" fill="var(--accent)"/></svg></div></header>
+
 <section class="card" aria-labelledby="partsTitle"><h2 id="partsTitle">Parts in this build</h2>
 <div id="itemList"></div></section>
 <section class="card" aria-labelledby="catalogTitle"><h2 id="catalogTitle">Parts</h2>
@@ -74,6 +183,50 @@
 </section>
 </div>
 <div data-panel="power" hidden>
+<header class="story-hero"><div class="story-hero-copy"><p class="story-title">Power &amp; heat</p><p class="story-sub">The yearly cost, and how warm the rack gets.</p></div><div class="story-art story-art-tab" aria-hidden="true"><svg viewBox="0 70 240 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg" data-hero="ups">
+<defs>
+  <radialGradient id="heroGlow-ups" cx="50%" cy="46%" r="52%">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.11"/>
+    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="heroFace-ups" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="var(--card)"/>
+    <stop offset="100%" stop-color="var(--bg)" stop-opacity="0.95"/>
+  </linearGradient>
+  <linearGradient id="heroSide-ups" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="var(--card)" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="var(--bg)"/>
+  </linearGradient>
+  <linearGradient id="heroTop-ups" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="var(--card)" stop-opacity="0.96"/>
+  </linearGradient>
+</defs>
+<ellipse cx="240" cy="188" rx="196" ry="148" fill="url(#heroGlow-ups)"/>
+<polygon points="159.84,253.84 135.36,239.56 135.36,267.16 159.84,281.44" fill="var(--bg)" opacity="0.9" stroke="var(--line)" stroke-width="0.85" stroke-linejoin="round"/>
+<polygon points="101.84,278.2 159.84,253.84 159.84,281.44 101.84,305.8" fill="var(--card)" opacity="1" stroke="var(--line)" stroke-width="0.85" stroke-linejoin="round"/>
+<polygon points="101.84,278.2 159.84,253.84 135.36,239.56 77.36,263.92" fill="var(--accent)" opacity="0.26" stroke="var(--line)" stroke-width="0.85" stroke-linejoin="round"/>
+<polygon points="107.84,279.36 129.84,270.12 129.84,279.32 107.84,288.56" fill="var(--bg)" stroke="var(--line)" stroke-width="0.6"/>
+<polygon points="109.84,281.65 123.84,275.77 123.84,279.08 109.84,284.96" fill="var(--accent)" opacity="0.95"/>
+<polygon points="135.84,271.28 142.04,268.68 142.04,277.88 135.84,280.48" fill="var(--bg)" stroke="var(--line)" stroke-width="0.55"/>
+<line x1="138.06" y1="273.14" x2="138.06" y2="277.01" stroke="var(--line)" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="140.26" y1="272.22" x2="140.26" y2="276.08" stroke="var(--line)" stroke-width="0.7" stroke-linecap="round"/>
+<polygon points="143.84,267.92 150.04,265.32 150.04,274.52 143.84,277.12" fill="var(--bg)" stroke="var(--line)" stroke-width="0.55"/>
+<line x1="146.06" y1="269.78" x2="146.06" y2="273.65" stroke="var(--line)" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="148.26" y1="268.86" x2="148.26" y2="272.72" stroke="var(--line)" stroke-width="0.7" stroke-linecap="round"/>
+<polygon points="151.84,264.56 158.04,261.96 158.04,271.16 151.84,273.76" fill="var(--bg)" stroke="var(--line)" stroke-width="0.55"/>
+<line x1="154.06" y1="266.42" x2="154.06" y2="270.29" stroke="var(--line)" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="156.26" y1="265.5" x2="156.26" y2="269.36" stroke="var(--line)" stroke-width="0.7" stroke-linecap="round"/>
+<path d="M118.13,283.42L114.93,291.02L117.13,290.1L115.73,297.68L121.33,289.07L119.13,290.0Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="0.3" stroke-linejoin="round"/>
+<polygon points="128.24,191.4 122.48,188.04 122.48,226.68 128.24,230.04" fill="var(--bg)" opacity="0.9" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="66.24,217.44 128.24,191.4 128.24,230.04 66.24,256.08" fill="var(--card)" opacity="1" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="66.24,217.44 128.24,191.4 122.48,188.04 60.48,214.08" fill="var(--accent)" opacity="0.18" stroke="var(--line)" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="70.24,219.26 122.24,197.42 122.24,200.36 70.24,222.2" fill="var(--accent)" opacity="0.9"/>
+<polygon points="71.24,245.7 113.74,227.85 113.74,231.53 71.24,249.38" fill="var(--accent)" opacity="0.9"/>
+<polygon points="71.24,239.26 101.24,226.66 101.24,230.34 71.24,242.94" fill="var(--accent)" opacity="0.55"/>
+<polygon points="71.24,232.82 91.24,224.42 91.24,228.1 71.24,236.5" fill="var(--accent)" opacity="0.35"/></svg></div></header>
+
 <div class="bento" aria-live="polite">
 <article class="stat"><p>Idle</p><strong id="idleTotal">0 W</strong></article>
 <article class="stat"><p>Typical</p><strong id="typicalTotal">0 W</strong></article>
