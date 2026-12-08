@@ -61,17 +61,20 @@ try {
   await shot(page, 'backup_free_phone_3x.png');
   await page.click('#backup');
   check(await page.locator('#proPrompt').evaluate(el => el.open), 'download opens the prompt');
-  check((await page.locator('#proPromptGo').innerText()) === 'Turn on Preview Pro', 'web prompt offers Preview Pro');
+  check(await page.locator('#proPromptGo').isHidden(), 'web prompt has no purchase button');
+  check((await page.locator('#proPromptText').innerText()).includes('Android app'), 'web prompt points at the Android app');
   const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('homelab-power-v1')).devices[0].name);
   check(kept === 'Kept lab', 'opening the prompt leaves saved data alone');
   await page.locator('#restore').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"homelab-power","version":1}') });
   check(await page.locator('#proPrompt').evaluate(el => el.open), 'a file picked while locked opens the prompt');
   check(kept === await page.evaluate(() => JSON.parse(localStorage.getItem('homelab-power-v1')).devices[0].name), 'locked restore does not replace the lab');
-  await page.click('#proPromptGo');
+  await page.click('#proPromptClose');
+  await page.evaluate(() => localStorage.setItem('homelab-power-preview-pro', 'true'));
+  await page.waitForTimeout(300);
+  await page.goto(page.url(), { waitUntil: 'load' });
   await page.waitForFunction(() => !document.querySelector('#backup').classList.contains('is-pro-locked'));
-  check(await page.locator('#backup .pro-badge').isHidden(), 'Preview Pro removes the badge');
+  check(await page.locator('#backup .pro-badge').isHidden(), 'the local unlock removes the badge');
   check((await page.locator('#backupIntro').innerText()).includes('bring it back any time'), 'Pro intro drops the sales line');
-  check((await page.locator('#backupStatus').innerText()).includes('Preview Pro is on'), 'the prompt says you can use the file now');
   const beforePro = await page.evaluate(() => localStorage.getItem('homelab-power-preview-pro'));
   page.once('dialog', dialog => dialog.accept());
   await page.locator('#restore').setInputFiles({

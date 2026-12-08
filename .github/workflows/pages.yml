@@ -1,0 +1,40 @@
+name: Deploy site (manual)
+
+# Manual only. The site is served from the repo root today, with no crash-report
+# destination. To turn crash reports on for the web build, add a repository secret
+# named SENTRY_DSN, set Settings > Pages > Source to "GitHub Actions", then run this
+# workflow. The secret is written into crash-config.js inside the deployed copy only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the site folder
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+        run: |
+          mkdir site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'node_modules' --exclude 'tests' --exclude 'site' ./ site/
+          if [ -n "$SENTRY_DSN" ]; then
+            node -e "require('fs').writeFileSync('site/crash-config.js','window.HOMELAB_CRASH_DSN = '+JSON.stringify(process.env.SENTRY_DSN)+';\n')"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

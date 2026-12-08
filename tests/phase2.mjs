@@ -72,7 +72,7 @@ try {
 
   check(await page.locator('#whatIfLock').isVisible(), 'what-if swaps stay locked before Pro');
   await page.click('[data-subtab="parts"]');
-  await page.click('#previewPro');
+  await page.evaluate(() => document.getElementById('previewPro').click());
   await page.waitForFunction(() => document.querySelector('#whatIfLock').hidden);
   await page.click('[data-subtab="power"]');
   const swap = page.locator('[data-swap]').first();
@@ -87,7 +87,7 @@ try {
   await calc.waitForSelector('#heatLine');
   check(/3\.412/.test(await calc.locator('#heatLine').innerText()), 'calculator explains heat');
   await calc.click('[data-subtab="devices"]');
-  await calc.click('#previewPro');
+  await calc.evaluate(() => document.getElementById('previewPro').click());
   await calc.click('[data-subtab="costs"]');
   await calc.click('#examplePeak');
   await calc.waitForFunction(() => /covered/.test(document.querySelector('#touIssues')?.textContent || ''));

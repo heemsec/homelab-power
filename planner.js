@@ -935,7 +935,7 @@ function wire() {
   $('buildSelect').addEventListener('change', () => { book.activeId = $('buildSelect').value; scheduleSave(); render(); });
   $('newBuild').addEventListener('click', () => {
     if (shared) return previewToast();
-    if (!pro() && book.builds.length >= 1) { $('proUpsell').hidden = false; toast(E.usesStore && E.usesStore() ? 'One saved build is free. Get Pro is on the calculator if you want another.' : 'One saved build is free. Preview Pro if you want another.'); return; }
+    if (!pro() && book.builds.length >= 1) { $('proUpsell').hidden = false; toast(E.usesStore && E.usesStore() ? 'One saved build is free. Get Pro is on the calculator if you want another.' : 'One saved build is free. More come with Pro in the Android app.'); return; }
     const b = emptyBuild('Another build');
     book.builds.push(b); book.activeId = b.id; scheduleSave(); render();
   });

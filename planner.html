@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Plan a homelab rack, see idle and typical watts, then send the build to the cost calculator.">
 <meta name="theme-color" content="#16171A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homelab Power"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script src="math.js"></script><script src="share.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="planner.js"></script>
+<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script defer src="crash-config.js"></script><script defer src="crash.js"></script><script src="math.js"></script><script src="share.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="planner.js"></script>
 <title>Build planner · Homelab Power</title>
 </head>
 <body>
@@ -170,8 +170,8 @@
 <label>Name<input id="buildName" type="text" maxlength="60"></label>
 <p id="buildNote" class="help"></p>
 </section>
-<section class="card" aria-labelledby="proTitle"><div class="section-heading"><div><p class="step">PRO</p><h2 id="proTitle">A few extras</h2></div><label class="toggle"><input id="previewPro" type="checkbox"> Preview Pro</label></div>
-<p id="proUpsell" class="upsell">More than one saved build, your own parts, a side-by-side compare, a PNG or CSV of the rack, and a backup file are Pro. On Android that's the Play Billing unlock. Here, Preview Pro lets you try them. The build you already have stays either way.</p>
+<section class="card" aria-labelledby="proTitle"><div class="section-heading"><div><p class="step">PRO</p><h2 id="proTitle">A few extras</h2></div><label class="toggle" hidden><input id="previewPro" type="checkbox"> Pro on this device</label></div>
+<p id="proUpsell" class="upsell">More than one saved build, your own parts, a side-by-side compare, a PNG or CSV of the rack, and a backup file come with Pro in the Android app. The build you already have stays either way.</p>
 <div id="proTools">
 <h3>Compare two builds</h3>
 <div class="settings-grid"><label>First<select id="compareA"></select></label><label>Second<select id="compareB"></select></label></div>
@@ -243,7 +243,7 @@
 </section>
 <section class="card" id="whatIfCard" aria-labelledby="whatIfTitle">
 <div class="section-heading"><div><p class="step">WHAT IF</p><h2 id="whatIfTitle">Where the yearly cost sits</h2></div></div>
-<p id="whatIfLock" class="upsell">Swapping parts in a copy of the build is a Pro extra. The ranking below stays visible either way. On Android that's the Play Billing unlock. Here, Preview Pro lets you try it. The build you already have is left as it is.</p>
+<p id="whatIfLock" class="upsell">Swapping parts in a copy of the build comes with Pro in the Android app. The ranking below stays visible either way, and the build you already have is left as it is.</p>
 <div id="whatIfBody"></div>
 </section>
 </div>

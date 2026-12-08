@@ -73,9 +73,9 @@ const quiet = p => p.evaluate(() => { const t = document.getElementById('toast')
 try {
   let { ctx, p } = await open(WEB, null, { viewport: { width: 1280, height: 900 }, scale: 1 });
   eq(await p.locator('#billingBar').count(), 0, 'web: no billing bar');
-  eq(await visible(p, '#previewPro'), true, 'web: preview toggle shown');
+  eq(await visible(p, '#previewPro'), false, 'web: no preview toggle on show');
   eq(await p.evaluate(() => typeof window.PowerBilling), 'undefined', 'web: billing-ui not loaded');
-  await p.locator('#previewPro').check();
+  await p.evaluate(() => document.getElementById('previewPro').click());
   eq(await proOpen(p), true, 'web: preview still unlocks');
   await ctx.close();
 
@@ -87,8 +87,8 @@ try {
   ({ ctx, p } = await open(WWW, null, { viewport: { width: 1280, height: 900 }, scale: 1 }));
   eq(await p.locator('#billingBar').count(), 0, 'www/no bridge: no billing bar');
   eq(await p.evaluate(() => typeof window.PowerBilling), 'object', 'www: billing-ui loaded');
-  eq(await visible(p, '#previewPro'), true, 'www/no bridge: preview kept');
-  await p.locator('#previewPro').check();
+  eq(await visible(p, '#previewPro'), false, 'www/no bridge: no preview toggle on show');
+  await p.evaluate(() => document.getElementById('previewPro').click());
   eq(await proOpen(p), true, 'www/no bridge: preview unlocks');
   await ctx.close();
 

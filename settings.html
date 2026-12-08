@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Defaults, theme, and a backup of everything Homelab Power stores on this device.">
 <meta name="theme-color" content="#16171A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Homelab Power"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="settings.js"></script>
+<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script defer src="crash-config.js"></script><script defer src="crash.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="settings.js"></script>
 <title>Settings · Homelab Power</title>
 </head>
 <body class="settings-page">
@@ -88,7 +88,7 @@
 <label class="palette-option"><input type="radio" name="palette" value="night-rack"><span class="palette-swatch" data-swatch="night-rack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">Night Rack <small>Navy and cyan, refreshed</small></span><span class="swatch-lock">Locked</span></label>
 <label class="palette-option"><input type="radio" name="palette" value="classic"><span class="palette-swatch" data-swatch="classic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="palette-name">Classic <small>The original Homelab Power colors</small></span><span class="swatch-lock">Locked</span></label>
 </div>
-<p id="paletteUpsell" class="upsell" hidden>Rack Green, Amber Console, GNOME, and KDE are Pro themes. Preview Pro on the planner or the calculator, or unlock them in the Android app, and the one you already picked comes back. Until then the page stays on Graphite, and the pick is not forgotten.</p>
+<p id="paletteUpsell" class="upsell" hidden>Rack Green, Amber Console, GNOME, and KDE are Pro themes. Pro comes with the Android app. Until then the page stays on Graphite, and the pick is not forgotten.</p>
 </section>
 </div>
 <div data-panel="pro" hidden>
@@ -109,9 +109,14 @@
 </form>
 </dialog>
 <div data-panel="general">
+<section class="card" aria-labelledby="crashTitle"><h2 id="crashTitle">Crash reports</h2>
+<label class="toggle"><input id="crashReports" type="checkbox"> Send crash reports</label>
+<p class="help" id="crashNote">Off unless you turn it on. If the app crashes, it sends the error message, stack trace, app version, and platform, and never your lab.</p>
+</section>
 <section class="card" aria-labelledby="aboutTitle"><h2 id="aboutTitle">About</h2>
 <p>Version <span id="aboutVersion"></span></p>
-<p><a href="privacy.html">Privacy policy</a></p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></p>
+<p>Support: <a href="mailto:heems.sec@gmail.com">heems.sec@gmail.com</a></p>
 <p><a href="https://github.com/heemsec/homelab-power">Source on GitHub</a></p>
 </section>
 </div>

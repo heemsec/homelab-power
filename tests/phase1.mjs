@@ -124,7 +124,7 @@ try {
   await settings.setViewportSize({ width: 390, height: 844 });
   await settings.goto(`${base}/settings.html`, { waitUntil: 'domcontentloaded' });
   await settings.click('[data-subtab="pro"]');
-  check((await settings.locator('#aboutVersion').innerText()) === '1.6.0', 'About reads the single version');
+  check((await settings.locator('#aboutVersion').innerText()) === '1.6.1', 'About reads the single version');
   check(await settings.locator('#backup .pro-badge').isVisible(), 'backup stays visible with a Pro badge');
   await settings.click('#backup');
   check(await settings.locator('#proPrompt').evaluate(el => el.open), 'a locked backup opens the Pro prompt');
@@ -156,7 +156,7 @@ try {
   check(true, 'planner still shows the restored correction');
 
   await page.click('[data-subtab="parts"]');
-  await page.click('#previewPro');
+  await page.evaluate(() => document.getElementById('previewPro').click());
   await page.click('[data-subtab="rack"]');
   await page.selectOption('#presetSelect', 'nicks-8u-minilab');
   page.once('dialog', dialog => dialog.accept());

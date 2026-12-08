@@ -1,5 +1,9 @@
 # Homelab Power
 
+## What's new in 1.6.1
+
+The web page no longer talks about a Pro preview. Pro comes with the Android app, and the site says so. Settings has a Support line, a Terms page, and a **Send crash reports** switch that is off until you turn it on. When it's on, a crash sends the error message, the stack trace, the app version, and the platform to Sentry, and nothing from your lab. A build with no Sentry destination sends nothing at all. The theme names in the Android Pro text are right now, and a heading near the bottom nav no longer stops half under it. Tests run on every push.
+
 ## What's new in 1.5.0
 
 The look of the app is closer to Homelab Notebook. Graphite is the default theme, Night Rack and Classic stay free, and four more themes are part of Pro. If you already had an older theme picked, it keeps the same look under the new names.
@@ -31,6 +35,9 @@ The parts list and starter builds live in `data/parts.json` and `data/presets.js
 It all happens in the browser. No account, no tracking, and no server. Labs are saved in `localStorage` on this device. A service worker keeps a copy of the pages so the app still opens offline, and you can put it on a phone's home screen. There's also a circuit check: load watts become amps, with a warning past 80% of the breaker. That check doesn't change the bill.
 
 Privacy policy: https://heemsec.github.io/homelab-power/privacy.html
+Terms: https://heemsec.github.io/homelab-power/terms.html
+
+Support: [heems.sec@gmail.com](mailto:heems.sec@gmail.com). You can also [open an issue](https://github.com/heemsec/homelab-power/issues).
 
 The Android app can sell a one-time Pro unlock and three optional tips. That wiring is described in [BILLING.md](BILLING.md). The web build does not offer either. Pro also covers a backup file you can download or bring back. The lab on the device, and share links, stay free.
 

@@ -5,12 +5,27 @@ const root = __dirname;
 const dest = path.join(root, 'www');
 fs.mkdirSync(dest, {recursive: true});
 const files = [
-  'index.html', 'privacy.html', 'planner.html', 'settings.html',
+  'index.html', 'privacy.html', 'terms.html', 'planner.html', 'settings.html',
   'styles.css', 'ui.css', 'makeover.css', 'template.css', 'math.js', 'share.js', 'regions.js', 'csv.js',
-  'theme.js', 'version.js', 'app.js', 'entitlement.js', 'pro-core.js', 'pro.js',
+  'theme.js', 'version.js', 'crash.js', 'crash-config.js', 'app.js', 'entitlement.js', 'pro-core.js', 'pro.js',
   'planner.js', 'settings.js', 'subtabs.js', 'billing-ui.js', 'pwa.js', 'sw.js', 'manifest.webmanifest'
 ];
 for (const file of files) fs.copyFileSync(path.join(root, file), path.join(dest, file));
+// Crash reports: the DSN comes from the build environment and is never committed.
+// With HOMELAB_CRASH_DSN unset or invalid, www/crash-config.js keeps the empty value and the reporter does nothing.
+// Order: the HOMELAB_CRASH_DSN environment variable, then keys/sentry.properties (untracked, `sentryDsn=...`).
+function localDsn() {
+  try {
+    const line = fs.readFileSync(path.join(root, 'keys', 'sentry.properties'), 'utf8').split(/\r?\n/).find(l => l.startsWith('sentryDsn='));
+    return line ? line.slice('sentryDsn='.length).trim() : '';
+  } catch { return ''; }
+}
+const crashDsn = (process.env.HOMELAB_CRASH_DSN || localDsn()).trim();
+if (crashDsn && !/^https:\/\/[^@\s]+@[^/\s]+\/(?:[^/\s]+\/)*\d+$/.test(crashDsn)) {
+  console.warn('HOMELAB_CRASH_DSN is not a valid https DSN, so crash reports stay off in this build.');
+} else if (crashDsn) {
+  fs.writeFileSync(path.join(dest, 'crash-config.js'), 'window.HOMELAB_CRASH_DSN = ' + JSON.stringify(crashDsn) + ';\n');
+}
 fs.cpSync(path.join(root, 'icons'), path.join(dest, 'icons'), {recursive: true});
 fs.cpSync(path.join(root, 'data'), path.join(dest, 'data'), {recursive: true});
 

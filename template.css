@@ -442,3 +442,10 @@ dialog .pro-actions button,
 .topbar {
   z-index: 5;
 }
+
+/* The bottom nav is fixed on small screens. Keep scrolled-to and focused things
+   (anchors, form focus, find-in-page) clear of it, so a heading never stops
+   half under the nav. */
+@media (max-width: 840px) {
+  html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
