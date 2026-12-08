@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      HOMELAB_ARTIFACTS: ${{ runner.temp }}/homelab-artifacts
+      HOMELAB_ARTIFACTS: /tmp/homelab-artifacts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
