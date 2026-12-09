@@ -7,7 +7,7 @@ fs.mkdirSync(dest, {recursive: true});
 const files = [
   'index.html', 'privacy.html', 'terms.html', 'planner.html', 'settings.html',
   'styles.css', 'ui.css', 'makeover.css', 'template.css', 'math.js', 'share.js', 'regions.js', 'csv.js',
-  'theme.js', 'version.js', 'crash.js', 'crash-config.js', 'app.js', 'entitlement.js', 'pro-core.js', 'pro.js',
+  'theme.js', 'version.js', 'brand.js', 'crash.js', 'crash-config.js', 'app.js', 'entitlement.js', 'pro-core.js', 'pro.js',
   'planner.js', 'settings.js', 'subtabs.js', 'billing-ui.js', 'pwa.js', 'sw.js', 'manifest.webmanifest'
 ];
 for (const file of files) fs.copyFileSync(path.join(root, file), path.join(dest, file));

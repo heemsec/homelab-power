@@ -449,3 +449,10 @@ dialog .pro-actions button,
 @media (max-width: 840px) {
   html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
+
+/* An empty header line (HOMELAB_TAGLINE = '') takes no space. */
+header.home-banner .home-tag:empty { display: none; }
+
+/* The one quiet line at the bottom of the home page. */
+footer { text-align: center; font-size: 0.78rem; padding: 1.25rem 1rem 1.75rem; }
+footer p { margin: 0; }
