@@ -202,7 +202,7 @@ function backup() {
 }
 const ENTITLEMENT_KEYS = new Set(['homelab-power-pro', 'homelab-power-preview-pro']);
 function validate(data) {
-  if (!data || data.app !== 'homelab-power' || typeof data !== 'object') return 'This file isn\'t a Homelab Power backup.';
+  if (!data || data.app !== 'homelab-power' || typeof data !== 'object') return 'This file isn\'t a HomeLab Power backup.';
   if (data.version !== 1) return Number(data.version) > 1 ? 'This backup is from a newer copy of the app. This version can\'t open it.' : 'This backup is from an older copy of the app. This version can\'t open it.';
   for (const key of KNOWN) {
     if (data[key] == null) continue;

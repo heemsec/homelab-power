@@ -1,5 +1,5 @@
 {
- "id":"./","name":"Homelab Power","short_name":"Homelab Power",
+ "id":"./","name":"HomeLab Power","short_name":"HomeLab Power",
  "description":"What your lab costs to leave running. Offline, and it stays in the browser.",
  "start_url":"./","scope":"./","display":"standalone","display_override":["fullscreen","standalone"],
  "background_color":"#0F1012","theme_color":"#16171A","lang":"en",

@@ -176,7 +176,7 @@ function cleanUpgrade(u){
 }
 function cleanInterop(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||(raw.v!==1&&raw.v!==2))throw Error('This link uses a lab format this app doesn\'t read.');
- if(raw.source!=='homelab-notebook'&&raw.source!=='homelab-power')throw Error('This link is not a lab from Homelab Notebook or Homelab Power.');
+ if(raw.source!=='homelab-notebook'&&raw.source!=='homelab-power')throw Error('This link is not a lab from Homelab Notebook or HomeLab Power.');
  if(!Array.isArray(raw.devices)||raw.devices.length>100)throw Error('A lab link can carry at most 100 devices.');
  const devices=[];
  for(const item of raw.devices){
