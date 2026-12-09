@@ -1,2 +1,7 @@
 node_modules/
 www/
+
+# Local secrets and build config. Never commit these.
+keys/
+.env
+.env.*

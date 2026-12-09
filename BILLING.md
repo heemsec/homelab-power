@@ -17,12 +17,12 @@ Prices on the buttons are the localized strings Play returns. The app does not i
 
 ## Where it shows up
 
-- Web and the installed page: Preview Pro stays as it is. Tip buttons are not in the page.
-- Android, calculator: Preview Pro is hidden. **Get Pro** and **Restore purchases** sit with the labs. No tip buttons there.
+- Web and the installed page: no purchase and no preview toggle on the page. The pages say Pro comes with the Android app. A local unlock flag (`?preview=pro` or `homelab-power-preview-pro`) still opens the Pro screens for testing. Tip buttons are not in the page.
+- Android, calculator: The preview toggle is hidden. **Get Pro** and **Restore purchases** sit with the labs. No tip buttons there.
 - Android, Settings: a **Leave a tip** section with the three tips and Restore. No Get Pro button, and it stays hidden on the web.
-- Android, planner: Preview Pro is hidden. The extras point at Get Pro in Settings. Buying still happens through the same plugin.
+- Android, planner: The preview toggle is hidden. The extras point at Get Pro in Settings. Buying still happens through the same plugin.
 
-Pro gating for labs, comparisons, CSV import, the printable report, extra builds, custom parts, backup files, and the Nordic and Amber themes follows Play's answer inside the app. On the web, Preview Pro still opens those. A backup file is the download and the restore. The lab already saved on the device, share links, and a CSV download stay available either way.
+Pro gating for labs, comparisons, CSV import, the printable report, extra builds, custom parts, backup files, and the Nordic and Amber themes follows Play's answer inside the app. On the web, only the local test flag opens those. A backup file is the download and the restore. The lab already saved on the device, share links, and a CSV download stay available either way.
 
 ## What the plugin sends
 

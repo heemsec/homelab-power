@@ -113,7 +113,13 @@ function paintLocks() {
   const held = choice && !isFreeTheme(choice) && !pro;
   $('paletteUpsell').hidden = !held;
   const go = $('proPromptGo');
-  if (go) go.textContent = storeMode() ? 'Get Pro' : 'Turn on Preview Pro';
+  if (go) { go.textContent = 'Get Pro'; go.hidden = !storeMode(); }
+  const promptText = $('proPromptText');
+  if (promptText) promptText.textContent = storeMode()
+    ? 'Downloading a backup, or bringing a file back, is part of Pro. What\'s already saved on this device stays put.'
+    : 'Backup files come with Pro in the Android app. What\'s already saved on this device stays put.';
+  const closeBtn = $('proPromptClose');
+  if (closeBtn) closeBtn.textContent = storeMode() ? 'Not now' : 'OK';
   const intro = $('backupIntro');
   if (intro) intro.textContent = pro
     ? 'The lab saves itself on this device as you go. You can also download a backup file and bring it back any time.'
@@ -148,7 +154,7 @@ async function acceptProPrompt() {
   if (window.PowerEntitlement && !(window.PowerEntitlement.usesStore && window.PowerEntitlement.usesStore())) window.PowerEntitlement.setPreview(true);
   paintLocks();
   if (window.HomelabTheme) window.HomelabTheme.apply();
-  $('backupStatus').textContent = 'Preview Pro is on. You can download or restore a file now.';
+  $('backupStatus').textContent = 'Pro is on. You can download or restore a file now.';
 }
 function applyTheme(theme) {
   if (window.HomelabTheme) window.HomelabTheme.setMode(theme === 'light' || theme === 'dark' ? theme : 'system');
@@ -230,6 +236,9 @@ async function restore(file) {
 function clearAll() {
   if (!confirm('Erase the lab, builds, and settings on this device? You can\'t undo that here.')) return;
   for (const key of KNOWN) localStorage.removeItem(key);
+  if (window.HomelabCrash) window.HomelabCrash.setEnabled(false);
+  else localStorage.removeItem('homelab-power-crash-reports');
+  const crashBox = $('crashReports'); if (crashBox) crashBox.checked = false;
   for (let i = localStorage.length - 1; i >= 0; i--) {
     const key = localStorage.key(i);
     if (key && key.startsWith('homelab-power-')) localStorage.removeItem(key);

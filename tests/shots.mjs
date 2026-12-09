@@ -37,7 +37,7 @@ try {
   await shot(desk, 'planner_nick_desktop');
 
   for (const page of [phone, desk]) {
-    await page.click('#previewPro');
+    await page.evaluate(() => document.getElementById('previewPro').click());
     await page.click('#newBuild');
     page.once('dialog', d => d.accept());
     await page.selectOption('#presetSelect', '10in-tiny-cluster');
@@ -90,7 +90,7 @@ try {
   const calcDesk = await deskContext.newPage();
   for (const page of [calcPhone, calcDesk]) {
     await page.goto('http://127.0.0.1:9901/index.html', { waitUntil: 'domcontentloaded' });
-    await page.click('#previewPro');
+    await page.evaluate(() => document.getElementById('previewPro').click());
     await page.click('#examplePeak');
     await page.locator('#touExtra').scrollIntoViewIfNeeded();
   }
