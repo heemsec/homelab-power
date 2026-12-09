@@ -1007,7 +1007,7 @@ function wire() {
   $('nativeShare').addEventListener('click', async () => {
     const url = await buildLink(shown());
     if (typeof navigator.share !== 'function') { await copyBuildLink(); return; }
-    try { await navigator.share({title: shown().name || 'Homelab build', text: 'A homelab rack from Homelab Power.', url}); }
+    try { await navigator.share({title: shown().name || 'Homelab build', text: 'A homelab rack from HomeLab Power.', url}); }
     catch (err) { if (err && err.name === 'AbortError') return; toast('Couldn\'t open the share sheet. The copy button still works.'); }
   });
   document.body.addEventListener('input', e => {

@@ -449,3 +449,13 @@ dialog .pro-actions button,
 @media (max-width: 840px) {
   html { scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
+
+/* An empty header line (HOMELAB_TAGLINE = '') takes no space. */
+header.home-banner .home-tag:empty { display: none; }
+
+/* The one quiet line at the bottom of the home page. */
+footer { text-align: center; font-size: 0.78rem; padding: 1.25rem 1rem 1.75rem; }
+footer p { margin: 0; }
+
+/* Header logo tile is drawn inside its own SVG (concept 4: gradient tile + mark), so the span adds no colour of its own. */
+.logo, [data-theme] .logo, :root[data-palette] .logo, :root[data-palette][data-theme] .logo, .home-banner .logo, [data-theme] .home-banner .logo, :root[data-palette] .home-banner .logo, :root[data-palette][data-theme] .home-banner .logo { background: transparent; overflow: hidden; }

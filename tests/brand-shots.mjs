@@ -51,7 +51,10 @@ async function look(page, label, theme) {
   check(report.tile && report.tile.w === '40px', `${label}: the logo tile is 40px (${report.tile && report.tile.w})`);
   const tileBg = report.home ? 'rgb(255, 255, 255)' : (dark ? 'rgb(255, 255, 255)' : 'rgb(49, 106, 215)');
   const tileFg = report.home ? 'rgb(11, 22, 40)' : (dark ? 'rgb(11, 22, 40)' : 'rgb(255, 255, 255)');
-  check(report.tile && report.tile.bg === tileBg, `${label}: logo tile is ${report.tile && report.tile.bg}`);
+  // Concept 4 draws its own gradient tile inside the logo SVG, so the span behind it is transparent.
+  const svgTile = await page.evaluate(() => { const r = document.querySelector('.logo svg rect'); return r ? (r.getAttribute('fill') || '') : ''; });
+  check(report.tile && report.tile.bg === 'rgba(0, 0, 0, 0)', `${label}: logo span adds no colour of its own (${report.tile && report.tile.bg})`);
+  check(svgTile === 'url(#hdrTile)', `${label}: logo SVG draws the concept 4 gradient tile`);
   check(report.tile && report.tile.fg === tileFg, `${label}: logo mark is ${report.tile && report.tile.fg}`);
   check(report.wide, `${label}: no sideways scroll`);
   check(report.leftover.length === 0, `${label}: the page source has no old green${report.leftover.length ? ' ' + report.leftover.join(',') : ''}`);

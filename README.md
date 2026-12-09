@@ -1,4 +1,4 @@
-# Homelab Power
+# HomeLab Power
 
 ## What's new in 1.6.1
 
