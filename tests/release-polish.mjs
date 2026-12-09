@@ -25,7 +25,7 @@ try {
   check(await page.locator('#aboutTitle').locator('..').locator('a[href="terms.html"]').count() === 1, 'About links Terms');
   await page.goto(`${base}/index.html`, { waitUntil: 'domcontentloaded' });
   check(await page.locator('footer').count() === 1, 'home page has one footer');
-  check((await page.locator('footer').innerText()).trim() === 'No ads. No tracking. Everything stays on this device.', 'footer is exactly one line');
+  check((await page.locator('footer').innerText()).trim() === 'No ads. No tracking. Your data stays on this device.', 'footer is exactly one line');
   check(await page.locator('footer a').count() === 0, 'footer has no links');
   const homeText = await page.locator('body').innerText();
   for (const gone of ['Built for homelabbers', 'A year here is 365 days', 'A share link includes device names', 'really costs to run']) check(!homeText.includes(gone), `home page: no "${gone}"`);
