@@ -282,4 +282,15 @@ paint(read());
 ready = true;
 applyTheme(collect().theme);
 applyPalette(collect().palette);
+// Rate HomeLab Power: the Play listing. On Android the native plugin opens the Play Store app
+// (and falls back to the web listing); on the web the link opens play.google.com as usual.
+const rateLink = $('rateApp');
+if (rateLink && typeof window.NativeOpenStoreListing === 'function') {
+  rateLink.addEventListener('click', event => {
+    event.preventDefault();
+    Promise.resolve().then(() => window.NativeOpenStoreListing()).catch(() => {
+      if (typeof window.NativeOpenExternal === 'function') window.NativeOpenExternal(rateLink.href);
+    });
+  });
+}
 })();

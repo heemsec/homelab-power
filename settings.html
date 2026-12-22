@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Defaults, theme, and a backup of everything HomeLab Power stores on this device.">
 <meta name="theme-color" content="#16171A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HomeLab Power"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script defer src="crash-config.js"></script><script defer src="crash.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="settings.js"></script>
+<script src="theme.js"></script><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="makeover.css"><link rel="stylesheet" href="template.css"><script src="version.js"></script><script defer src="crash-config.js"></script><script defer src="crash.js"></script><script src="entitlement.js"></script><script defer src="subtabs.js"></script><script defer src="pwa.js"></script><script defer src="walkthrough.js"></script><script defer src="settings.js"></script>
 <title>Settings · HomeLab Power</title>
 </head>
 <body class="settings-page">
@@ -116,6 +116,10 @@
 <section class="card" aria-labelledby="aboutTitle"><h2 id="aboutTitle">About</h2>
 <p>Version <span id="aboutVersion"></span></p>
 <p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></p>
+<div class="about-actions">
+<button type="button" class="secondary" id="replayWalkthrough">Show the walkthrough again</button>
+<a class="about-link" id="rateApp" href="https://play.google.com/store/apps/details?id=io.github.heemsec.homelabpower" target="_blank" rel="noopener">Rate HomeLab Power<span class="sr-only"> on Google Play (opens in a new window)</span></a>
+</div>
 </section>
 </div>
 </main>
