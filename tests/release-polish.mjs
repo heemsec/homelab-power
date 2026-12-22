@@ -74,7 +74,7 @@ try {
   const body = sent[0] ? sent[0].postData() : '';
   const event = body ? JSON.parse(body.split('\n')[2]) : {};
   check(JSON.stringify(Object.keys(event).sort()) === JSON.stringify(['event_id', 'exception', 'level', 'platform', 'release', 'tags', 'timestamp']), 'report has only the allowed fields');
-  check(event.tags && event.tags.platform === 'web' && event.tags.app_version === '1.6.1', 'report carries version and platform');
+  check(event.tags && event.tags.platform === 'web' && event.tags.app_version === '1.6.2', 'report carries version and platform');
   check(!body.includes('Dell') && !body.includes('abcdefghijklmnop') && !body.includes('x.test'), 'report carries no lab text or link');
   await page.reload({ waitUntil: 'load' });
   check(await page.locator('#crashReports').isChecked(), 'toggle stays on after reload');

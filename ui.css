@@ -214,3 +214,8 @@ footer a,.legal a{min-height:3rem;display:inline-flex;align-items:center}
 }
 #toast{left:16px;right:16px;bottom:calc(5rem + env(safe-area-inset-bottom));transform:none;width:auto;max-width:28rem;margin:0 auto;padding:10px 14px;font-size:0.875rem;line-height:1.35;text-align:left;cursor:pointer;z-index:40}
 @media(min-width:841px){#toast{bottom:24px}}
+
+/* Settings > About: walkthrough and rating */
+.about-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.about-actions button,.about-actions a.about-link{flex:1 1 200px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px;border:1px solid var(--secondary-line);border-radius:0.75rem;background:var(--secondary-bg);color:var(--secondary-ink);font-weight:650;text-decoration:none;box-sizing:border-box}
+.about-actions a.about-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
