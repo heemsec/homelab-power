@@ -13,3 +13,6 @@ if(Capacitor.isNativePlatform()&&Capacitor.isPluginAvailable('PlayBilling')){con
 
 // External pages, such as Homelab Notebook, open in the system browser. Same idea as a target=_blank link.
 if(Capacitor.isNativePlatform()&&Capacitor.isPluginAvailable('Browser')){const Browser=registerPlugin('Browser');window.NativeOpenExternal=url=>Browser.open({url});}
+
+// Settings > About > Rate HomeLab Power. The native plugin tries the Play Store app, then the web listing.
+if(Capacitor.isNativePlatform()&&Capacitor.isPluginAvailable('StoreListing')){const StoreListing=registerPlugin('StoreListing');window.NativeOpenStoreListing=()=>StoreListing.open();}
